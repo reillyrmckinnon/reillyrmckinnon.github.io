@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bake Break: Bake and Decorate</title>
+  <style>
+    :root {
+      --navy: #12304a;
+      --blue: #0b6fa4;
+      --cream: #fff8ee;
+      --accent: #e4572e;
+      --gold: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: #fde9d9;
+      color: var(--navy);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+    }
+    .topbar { background: var(--navy); padding: 10px 20px; }
+    .topbar a { color: #fff; text-decoration: none; font-weight: bold; }
+    .topbar a:hover { color: var(--gold); }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px; text-align: center; }
+    h1 { margin: 8px 0 0; color: var(--accent); font-size: 2.2rem; }
+    .sub { margin: 0 0 12px; }
+    .panel {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 14px 0;
+      box-shadow: 0 2px 8px rgba(18, 48, 74, 0.15);
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 1.2rem; color: var(--navy); }
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: bold;
+      border: 0;
+      border-radius: 24px;
+      padding: 10px 20px;
+      margin: 4px;
+      cursor: pointer;
+      background: var(--blue);
+      color: #fff;
+    }
+    button:hover { background: var(--navy); }
+    button.big { background: var(--accent); font-size: 1.2rem; padding: 12px 28px; }
+    button.big:hover { background: #b73c1c; }
+    button.tool { background: #fff; color: var(--navy); border: 2px solid var(--blue); }
+    button.tool.active { background: var(--blue); color: #fff; }
+    .swatch { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--navy); padding: 0; }
+    .swatch.active { box-shadow: 0 0 0 4px var(--accent); }
+    canvas {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(18, 48, 74, 0.2);
+      touch-action: none;
+    }
+    .meter {
+      position: relative;
+      height: 26px;
+      border-radius: 13px;
+      margin: 12px auto;
+      max-width: 500px;
+      background: linear-gradient(to right, #f3dfb0 0%, #f3dfb0 35%, #e0b25f 45%, #d49850 65%, #6b4423 80%, #2b1a0e 100%);
+      border: 2px solid var(--navy);
+      overflow: hidden;
+    }
+    .meter .marker {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 6px;
+      background: var(--navy);
+      left: 0;
+    }
+    .meter-labels { display: flex; justify-content: space-between; max-width: 500px; margin: 0 auto; font-size: 0.8rem; }
+    .score { font-size: 2.6rem; font-weight: bold; color: var(--accent); margin: 4px 0; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar"><a href="scratch.html">&larr; Back to my swimming page</a></div>
+
+  <div class="wrap">
+    <h1>Bake Break</h1>
+    <p class="sub">Bake it. Decorate it. Serve it.</p>
+
+    <!-- STEP 1 -->
+    <div class="panel" id="step1">
+      <h2>1. What are we baking?</h2>
+      <button class="big" data-treat="cookie">🍪 Cookie</button>
+      <button class="big" data-treat="cupcake">🧁 Cupcake</button>
+      <button class="big" data-treat="donut">🍩 Donut</button>
+    </div>
+
+    <canvas id="cv" width="500" height="420" hidden></canvas>
+
+    <!-- STEP 2 -->
+    <div class="panel" id="step2" hidden>
+      <h2>2. Bake it! Take it out when it's golden</h2>
+      <div class="meter"><div class="marker" id="marker"></div></div>
+      <div class="meter-labels"><span>Raw</span><span>Golden</span><span>Burnt</span></div>
+      <button class="big" id="startBake">Start the Oven</button>
+      <button class="big" id="stopBake" hidden>Take It Out!</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="panel" id="step3" hidden>
+      <h2>3. Decorate! Click or drag on your treat</h2>
+      <p style="margin:6px 0">Frosting</p>
+      <div id="frostRow"></div>
+      <p style="margin:10px 0 6px">Toppings</p>
+      <div id="toolRow"></div>
+      <div style="margin-top:10px">
+        <button id="undo">Undo</button>
+        <button id="clearDeco">Clear Toppings</button>
+        <button class="big" id="serve">Serve It!</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="panel" id="step4" hidden>
+      <h2>Order up!</h2>
+      <div class="score" id="score"></div>
+      <p id="review"></p>
+      <button id="save">Save Picture</button>
+      <button class="big" id="again">Bake Another</button>
+    </div>
+  </div>
+
+<script>
+  const cv = document.getElementById("cv");
+  const ctx = cv.getContext("2d");
+  const CX = 250, CY = 210;
+
+  const state = {
+    treat: null,
+    p: 0,               // doneness 0 (raw) to 1 (burnt)
+    timer: null,
+    frosting: null,
+    decos: [],
+    tool: "sprinkle"
+  };
+
+  const frostings = [
+    { name: "Pink", c: "#ff8fb8" },
+    { name: "Chocolate", c: "#5a3320" },
+    { name: "Vanilla", c: "#fff3d6" },
+    { name: "Blue", c: "#7cc7f2" },
+    { name: "Mint", c: "#9be3c0" },
+    { name: "None", c: null }
+  ];
+  const tools = [
+    { id: "sprinkle", label: "Sprinkles" },
+    { id: "🍓", label: "🍓" },
+    { id: "🍒", label: "🍒" },
+    { id: "⭐", label: "⭐" },
+    { id: "🍫", label: "🍫" },
+    { id: "❤️", label: "❤️" },
+    { id: "🥜", label: "🥜" }
+  ];
+  const sprinkleColors = ["#ff4f7b", "#ffd166", "#4cc9f0", "#7ae582", "#ffffff", "#b388ff"];
+
+  // ---------- color helpers ----------
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function bakeColor(p) {
+    const raw = [243, 223, 176], gold = [212, 152, 80], dark = [43, 26, 14];
+    let a, b, t;
+    if (p < 0.55) { a = raw; b = gold; t = p / 0.55; }
+    else { a = gold; b = dark; t = (p - 0.55) / 0.45; }
+    return "rgb(" + a.map((v, i) => Math.round(lerp(v, b[i], t))).join(",") + ")";
+  }
+
+  // ---------- drawing ----------
+  function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+
+    // plate
+    ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.ellipse(CX, CY, 230, 195, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#d8e6ee"; ctx.lineWidth = 6; ctx.stroke();
+
+    const base = bakeColor(state.p);
+    const f = state.frosting;
+
+    if (state.treat === "cookie") {
+      ctx.fillStyle = base;
+      ctx.beginPath(); ctx.arc(CX, CY, 150, 0, Math.PI * 2); ctx.fill();
+      if (f) { ctx.fillStyle = f; ctx.beginPath(); ctx.arc(CX, CY, 125, 0, Math.PI * 2); ctx.fill(); }
+    }
+
+    if (state.treat === "donut") {
+      ring(150, 48, base);
+      if (f) ring(135, 62, f);
+    }
+
+    if (state.treat === "cupcake") {
+      // dome
+      ctx.fillStyle = base;
+      ctx.beginPath(); ctx.ellipse(CX, CY - 10, 125, 95, 0, 0, Math.PI * 2); ctx.fill();
+      // frosting
+      if (f) { ctx.fillStyle = f; ctx.beginPath(); ctx.ellipse(CX, CY - 30, 108, 72, 0, 0, Math.PI * 2); ctx.fill(); }
+      // wrapper
+      ctx.fillStyle = "#e4572e";
+      ctx.beginPath();
+      ctx.moveTo(CX - 100, CY + 40); ctx.lineTo(CX + 100, CY + 40);
+      ctx.lineTo(CX + 75, CY + 160); ctx.lineTo(CX - 75, CY + 160);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 4;
+      for (let i = -3; i <= 3; i++) {
+        ctx.beginPath(); ctx.moveTo(CX + i * 26, CY + 44); ctx.lineTo(CX + i * 20, CY + 158); ctx.stroke();
+      }
+    }
+
+    // decorations
+    for (const d of state.decos) {
+      if (d.t === "sprinkle") {
+        ctx.save();
+        ctx.translate(d.x, d.y); ctx.rotate(d.a);
+        ctx.fillStyle = d.c;
+        ctx.beginPath(); ctx.roundRect(-8, -2.5, 16, 5, 2.5); ctx.fill();
+        ctx.restore();
+      } else {
+        ctx.font = "34px serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(d.t, d.x, d.y);
+      }
+    }
+  }
+
+  function ring(outer, inner, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(CX, CY, outer, 0, Math.PI * 2);
+    ctx.arc(CX, CY, inner, 0, Math.PI * 2, true);
+    ctx.fill("evenodd");
+  }
+
+  // ---------- step control ----------
+  const $ = id => document.getElementById(id);
+  function show(step) {
+    ["step1", "step2", "step3", "step4"].forEach(s => $(s).hidden = (s !== step));
+  }
+
+  document.querySelectorAll("[data-treat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.treat = btn.dataset.treat;
+      state.p = 0; state.frosting = null; state.decos = [];
+      cv.hidden = false;
+      $("marker").style.left = "0%";
+      $("startBake").hidden = false; $("stopBake").hidden = true;
+      show("step2");
+      draw();
+    });
+  });
+
+  // ---------- baking ----------
+  $("startBake").addEventListener("click", () => {
+    $("startBake").hidden = true; $("stopBake").hidden = false;
+    state.p = 0;
+    state.timer = setInterval(() => {
+      state.p += 0.0075;
+      if (state.p >= 1) { state.p = 1; finishBake(); }
+      $("marker").style.left = "calc(" + (state.p * 100) + "% - " + (state.p * 6) + "px)";
+      draw();
+    }, 50);
+  });
+  $("stopBake").addEventListener("click", finishBake);
+
+  function finishBake() {
+    clearInterval(state.timer);
+    state.timer = null;
+    show("step3");
+    draw();
+  }
+
+  // ---------- decorating UI ----------
+  const frostRow = $("frostRow");
+  frostings.forEach((fr, i) => {
+    const b = document.createElement("button");
+    b.className = "swatch" + (fr.c === null ? " tool" : "");
+    b.title = fr.name;
+    if (fr.c) b.style.background = fr.c; else b.textContent = "✕";
+    b.addEventListener("click", () => {
+      state.frosting = fr.c;
+      frostRow.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      draw();
+    });
+    frostRow.appendChild(b);
+  });
+
+  const toolRow = $("toolRow");
+  tools.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "tool" + (i === 0 ? " active" : "");
+    b.textContent = t.label;
+    b.addEventListener("click", () => {
+      state.tool = t.id;
+      toolRow.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+    });
+    toolRow.appendChild(b);
+  });
+
+  // ---------- placing toppings ----------
+  let down = false, lastX = -99, lastY = -99;
+  function pos(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height };
+  }
+  function place(e) {
+    if ($("step3").hidden) return;
+    const { x, y } = pos(e);
+    const gap = state.tool === "sprinkle" ? 14 : 38;
+    if (Math.hypot(x - lastX, y - lastY) < gap) return;
+    lastX = x; lastY = y;
+    if (state.tool === "sprinkle") {
+      state.decos.push({ t: "sprinkle", x, y, a: Math.random() * Math.PI, c: sprinkleColors[Math.floor(Math.random() * sprinkleColors.length)] });
+    } else {
+      state.decos.push({ t: state.tool, x, y });
+    }
+    draw();
+  }
+  cv.addEventListener("pointerdown", e => { down = true; lastX = lastY = -99; place(e); });
+  cv.addEventListener("pointermove", e => { if (down) place(e); });
+  window.addEventListener("pointerup", () => { down = false; });
+
+  $("undo").addEventListener("click", () => {
+    // remove the most recent topping group (up to 5 sprinkles, or 1 emoji)
+    const last = state.decos[state.decos.length - 1];
+    if (!last) return;
+    const n = last.t === "sprinkle" ? 5 : 1;
+    state.decos.splice(-n, n);
+    draw();
+  });
+  $("clearDeco").addEventListener("click", () => { state.decos = []; draw(); });
+
+  // ---------- serving ----------
+  $("serve").addEventListener("click", () => {
+    const p = state.p;
+    const bakeScore = Math.max(0, Math.round(50 - Math.abs(p - 0.55) / 0.55 * 50));
+    const decoScore = Math.min(50, state.decos.length * 2 + (state.frosting ? 15 : 0));
+    const total = bakeScore + decoScore;
+
+    let bakeNote;
+    if (p < 0.35) bakeNote = "It's still pretty doughy in the middle.";
+    else if (p < 0.45) bakeNote = "It's a little underbaked, but still tasty.";
+    else if (p <= 0.65) bakeNote = "The bake is perfectly golden.";
+    else if (p <= 0.8) bakeNote = "It's a little crispy around the edges.";
+    else bakeNote = "Oof. That one went a bit too long in the oven.";
+
+    let decoNote;
+    if (decoScore >= 40) decoNote = "The decorating is gorgeous.";
+    else if (decoScore >= 20) decoNote = "Nice decorating.";
+    else decoNote = "It could use more frosting and toppings.";
+
+    let title;
+    if (total >= 90) title = "Shift lead approved!";
+    else if (total >= 70) title = "Customers will love it";
+    else if (total >= 45) title = "Not bad at all";
+    else title = "Back to the kitchen";
+
+    $("score").textContent = total + " / 100";
+    $("review").textContent = title + " " + bakeNote + " " + decoNote;
+    show("step4");
+  });
+
+  $("save").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = "my-bake.png";
+    a.click();
+  });
+
+  $("again").addEventListener("click", () => {
+    cv.hidden = true;
+    state.treat = null;
+    frostRow.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+    show("step1");
+  });
+</script>
+</body>
+</html>
