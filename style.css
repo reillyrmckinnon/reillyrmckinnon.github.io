@@ -1,0 +1,114 @@
+/* Reilly's swimming page: hand-written stylesheet */
+
+body {
+  background-color: #e6f4fa;          /* custom pool-blue background */
+  color: #12304a;                     /* font color */
+  font-family: Georgia, "Times New Roman", serif;   /* font family */
+  line-height: 1.7;
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  color: #0b4f7a;
+}
+
+a { color: #0b6fa4; }
+a:hover { color: #e4572e; }
+
+.topbar {
+  background-color: #0b3d5c;
+  padding: 12px 24px;
+  text-align: center;
+}
+.topbar a {
+  color: #ffffff;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  text-decoration: none;
+  margin: 0 14px;
+  font-weight: bold;
+}
+.topbar a:hover { color: #ffd166; }
+
+.hero {
+  background-color: #0b4f7a;
+  color: #ffffff;
+  text-align: center;
+  padding: 56px 20px;
+}
+.hero h1 { color: #ffffff; font-size: 2.6rem; margin: 0 0 8px; }
+.hero p  { font-size: 1.2rem; margin: 0; }
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+.section {
+  background-color: #ffffff;
+  border-left: 6px solid #0b6fa4;
+  border-radius: 8px;
+  padding: 8px 28px 20px;
+  margin: 28px 0;
+  box-shadow: 0 2px 8px rgba(11, 61, 92, 0.12);
+}
+
+.jump-links { text-align: center; margin: 24px 0 0; }
+.jump-links a { margin: 0 10px; font-weight: bold; }
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+.photo-grid figure { margin: 0; width: 260px; }
+.photo-grid img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.photo-grid figcaption { font-size: 0.9rem; text-align: center; margin-top: 6px; }
+
+.video-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin: 16px 0;
+}
+.video-wrap iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+.app-box {
+  background-color: #12304a;
+  color: #ffffff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 24px;
+}
+.app-box h2 { color: #ffd166; margin-top: 0; }
+.app-box a.button {
+  display: inline-block;
+  background-color: #ffd166;
+  color: #12304a;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 24px;
+}
+.app-box a.button:hover { background-color: #ffffff; color: #12304a; }
+
+footer {
+  text-align: center;
+  color: #12304a;
+  padding: 20px;
+  font-size: 0.9rem;
+}
