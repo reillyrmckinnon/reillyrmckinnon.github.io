@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reilly's Swimming Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation back to the professional pages -->
+  <div class="topbar">
+    <a href="index.html">&larr; Back to Home</a>
+    <a href="resume.html">Résumé</a>
+  </div>
+
+  <div class="hero">
+    <h1>Life in the Water</h1>
+    <p>13 years of competitive swimming, and still swimming for fun</p>
+  </div>
+
+  <div class="container">
+
+    <!-- On-page anchor links -->
+    <p class="jump-links">
+      <a href="#story">My Story</a> |
+      <a href="#strokes">The Four Strokes</a> |
+      <a href="#photos">Photos</a> |
+      <a href="#video">Video</a> |
+      <a href="#data">The Data</a> |
+      <a href="#app">Bake Break</a>
+    </p>
+
+    <div class="section" id="story">
+      <h2>My Story</h2>
+      <p>I swam competitively for 13 years. Swim meets, early practices, team cheers, and the feeling of touching the wall are a big part of who I am. These days I swim for fun, with no clock and no pressure, just the water.</p>
+      <p>Swimming taught me discipline, time management, and how to be part of a team, and I still love it.</p>
+    </div>
+
+    <div class="section" id="strokes">
+      <h2>The Four Strokes</h2>
+      <p>Competitive swimming is built on four strokes. Here is how I think about each one:</p>
+      <ol>
+        <li>Butterfly
+          <ul>
+            <li>Both arms move together</li>
+            <li>Powered by a dolphin kick</li>
+            <li>The hardest one to keep smooth</li>
+          </ul>
+        </li>
+        <li>Backstroke
+          <ul>
+            <li>Swum on your back with alternating arms</li>
+            <li>Races start in the water</li>
+          </ul>
+        </li>
+        <li>Breaststroke
+          <ul>
+            <li>Arms and legs move in a pulse</li>
+            <li>Timing matters more than strength</li>
+          </ul>
+        </li>
+        <li>Freestyle
+          <ul>
+            <li>Alternating arms with a flutter kick</li>
+            <li>Used for the fastest events</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="section" id="photos">
+      <h2>Photos</h2>
+      <div class="photo-grid">
+        <figure>
+          <img src="swim-kids.jpg" alt="Four young swimmers in red caps and warm parkas at a meet">
+          <figcaption>Where it started</figcaption>
+        </figure>
+        <figure>
+          <img src="swim-hohokams.jpg" alt="Two swimmers in racing suits posing in front of a Hohokams championship banner">
+          <figcaption>Championship day</figcaption>
+        </figure>
+        <figure>
+          <img src="swim-toros.jpg" alt="Two swimmers posing with their arms up in front of the starting blocks">
+          <figcaption>Pre-meet fun</figcaption>
+        </figure>
+        <figure>
+          <img src="swim-sunset.jpg" alt="Two swimmers holding hands by the pool at sunset">
+          <figcaption>Sunset at the pool</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="section" id="video">
+      <h2>Video: Swimming Technique</h2>
+      <p>A freestyle technique video that shows what good form looks like:</p>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/-UzYFyaeGEY"
+                title="Freestyle swimming technique"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="section" id="data">
+      <h2>The Data: 120 Years of the Olympic Games</h2>
+      <p>Swimming has been part of the Olympics since the very first modern Games. This interactive graph lets you explore Olympic history. Try clicking and filtering.</p>
+      <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+      <tableau-viz id="olympicViz"
+                   src="https://public.tableau.com/views/olympics_16280674218220/120yearsofOlympicGames"
+                   toolbar="bottom"
+                   hide-tabs>
+      </tableau-viz>
+      <p><a href="https://public.tableau.com/app/profile/lucarocchetti/viz/olympics_16280674218220/120yearsofOlympicGames">Open this graph on Tableau Public</a></p>
+    </div>
+
+    <div class="app-box" id="app">
+      <h2>Bake Break</h2>
+      <p>When I'm not in the pool, I'm in the kitchen. Take a break and play my baking game.</p>
+      <a class="button" href="app.html">Play the Game</a>
+    </div>
+
+  </div>
+
+  <footer>&copy; 2026 Reilly McKinnon</footer>
+
+</body>
+</html>
