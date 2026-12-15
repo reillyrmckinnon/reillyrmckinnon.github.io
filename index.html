@@ -1,5 +1,161 @@
 <!DOCTYPE html>
-<html>
-<head><title>Test</title></head>
-<body><h1>It works!</h1></body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reilly McKinnon | Experience Design and Management</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #f8f9fa; color: #212529; }
+    .navbar { background-color: #1f4e79; }
+    .hero {
+      background: linear-gradient(135deg, #1f4e79 0%, #2c7bb6 100%);
+      color: #fff;
+      padding: 110px 0 90px;
+      text-align: center;
+    }
+    .hero h1 { font-weight: 700; font-size: 3rem; }
+    .hero p { font-size: 1.3rem; max-width: 640px; margin: 0 auto 28px; }
+    .btn-gold { background-color: #ffd166; color: #12304a; font-weight: 600; border: 0; }
+    .btn-gold:hover { background-color: #fff; color: #12304a; }
+    h2.section-title {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: #1f4e79;
+      border-bottom: 2px solid #1f4e79;
+      padding-bottom: .3rem;
+      margin-bottom: 1.5rem;
+    }
+    .card { border: 0; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.08); height: 100%; }
+    .card-icon { font-size: 2rem; }
+    section { padding: 60px 0; }
+    footer { background-color: #12304a; color: #cfe3f2; padding: 24px 0; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Reilly McKinnon</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+        <li class="nav-item"><a class="nav-link" href="#strengths">Strengths</a></li>
+        <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <h1>Hi, I'm Reilly McKinnon</h1>
+    <p>BYU student studying Experience Design and Management, passionate about creating memorable experiences for people.</p>
+    <a href="resume.html" class="btn btn-gold btn-lg me-2">View My Résumé</a>
+    <a href="#about" class="btn btn-outline-light btn-lg">About Me</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="row">
+      <div class="col-lg-8">
+        <p>I'm a student at Brigham Young University studying Experience Design and Management with a minor in Entrepreneurship and Design Thinking. I care about the details that make an event, a product, or a moment feel welcoming and well thought out.</p>
+        <p>I spent 18 months serving as a full-time volunteer in Romania, where I learned to speak Romanian, trained other volunteers, and built relationships with people from many different backgrounds. Before that, I led shifts at a busy bakery, where I managed openings and closings, inventory, and a team.</p>
+        <p>I'm also a social media manager, which lets me combine creativity with strategy through brainstorming, captions, design, and photo and video work.</p>
+      </div>
+      <div class="col-lg-4">
+        <div class="card p-3">
+          <h3 class="h6 text-uppercase text-muted">Quick Facts</h3>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><strong>Studying:</strong> Experience Design and Management</li>
+            <li class="mb-2"><strong>School:</strong> Brigham Young University</li>
+            <li class="mb-2"><strong>Languages:</strong> English, Romanian</li>
+            <li><strong>Based in:</strong> Utah</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="interests" class="bg-white">
+  <div class="container">
+    <h2 class="section-title">What I Love</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card p-4">
+          <div class="card-icon">🎨</div>
+          <h3 class="h5 mt-2">Experience Design</h3>
+          <p class="mb-0">Thinking through how people feel at every step of an experience, and shaping it to be better.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4">
+          <div class="card-icon">🎉</div>
+          <h3 class="h5 mt-2">Event Planning</h3>
+          <p class="mb-0">Turning ideas into organized, enjoyable events where everything runs smoothly.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-4">
+          <div class="card-icon">📱</div>
+          <h3 class="h5 mt-2">Social Media</h3>
+          <p class="mb-0">Creating content, writing captions, and telling stories that connect with an audience.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="strengths">
+  <div class="container">
+    <h2 class="section-title">Strengths</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card p-4 text-center">
+          <h3 class="h5">Leadership</h3>
+          <p class="mb-0">Shift lead and trainer, comfortable guiding a team.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card p-4 text-center">
+          <h3 class="h5">Communication</h3>
+          <p class="mb-0">Built relationships across cultures and in a second language.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card p-4 text-center">
+          <h3 class="h5">Organization</h3>
+          <p class="mb-0">Managed inventory, schedules, and daily operations.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card p-4 text-center">
+          <h3 class="h5">Service</h3>
+          <p class="mb-0">Years of volunteering and customer-focused work.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="resume.html" class="btn btn-primary btn-lg" style="background-color:#1f4e79;border-color:#1f4e79;">See My Full Résumé</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container text-center">
+    <p class="mb-0">&copy; 2026 Reilly McKinnon</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>
